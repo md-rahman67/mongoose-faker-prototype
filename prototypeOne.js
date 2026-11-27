@@ -9,7 +9,7 @@ const fieldToFaker = {
     age: () => faker.number.int({ min: 18, max: 100 })
 };
 
-function getFakerValue(field, schemaType) {
+function generateValue(field, schemaType) {
     const generate = fieldToFaker[field];
     if (generate) {
         return generate();
@@ -17,6 +17,10 @@ function getFakerValue(field, schemaType) {
 
     if (schemaType.instance === 'String') {
         return faker.lorem.word();
+    }
+
+    if (schemaType.instance === 'Number') {
+        return faker.number.int({ min: 1, max: 1000 });
     }
 
     return undefined;
@@ -31,7 +35,7 @@ for (let i = 0; i < 10; i++) {
         }
 
         const schemaType = User.schema.paths[field];
-        const value = getFakerValue(field, schemaType);
+        const value = generateValue(field, schemaType);
 
         if (value !== undefined) {
             userdata[field] = value;
@@ -43,3 +47,7 @@ for (let i = 0; i < 10; i++) {
 }
 
 console.log(users);
+
+//* Type versions
+
+

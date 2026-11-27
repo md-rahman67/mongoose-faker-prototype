@@ -19,6 +19,10 @@ const UserSchema = new Schema({
     nickname: {
         type: String,
         required: true
+    },
+    price: {
+        type: Number,
+        required: true
     }
 });
 
