@@ -52,7 +52,7 @@ const UserSchema = new Schema({
     },
 
     address: {
-        type: AddressSchema
+        type: [AddressSchema]
     }
 });
 

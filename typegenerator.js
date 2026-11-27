@@ -3,6 +3,23 @@ const mongoose = require('mongoose');
 const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
 
+function generateNestedDocument(schema) {
+    const nestedDocument = {};
+
+    for (const key in schema.paths) {
+        if (key === '_id' || key === '__v') continue;
+
+        const nestedType = schema.paths[key];
+        const value = generateValue(key, nestedType);
+
+        if (value !== undefined) {
+            nestedDocument[key] = value;
+        }
+    }
+
+    return nestedDocument;
+}
+
 function generateValue(field, schemaType) {
 
     if (schemaType.options.default !== undefined) {
@@ -50,6 +67,11 @@ function generateValue(field, schemaType) {
             return new mongoose.Types.ObjectId();
 
         case 'Array': {
+
+            if (schemaType.schema) {
+                return Array.from({ length: 3 }, () => generateNestedDocument(schemaType.schema));
+            }
+
             const elementType = schemaType.getEmbeddedSchemaType();
 
             if (!elementType) return undefined;
@@ -60,20 +82,7 @@ function generateValue(field, schemaType) {
         }
 
         case 'Embedded': {
-            const nestedDocument = {};
-
-            for (const key in schemaType.schema.paths) {
-                if (key === '_id' || key === '__v') {
-                    continue;
-                }
-                const nestedType = schemaType.schema.paths[key];
-                const value = generateValue(key, nestedType);
-
-                if (value !== undefined) {
-                    nestedDocument[key] = value;
-                }
-            }
-            return nestedDocument;
+            return generateNestedDocument(schemaType.schema);
         }
 
         default:
@@ -145,7 +154,8 @@ async function main() {
     const users = await generateData(User, 10);
     // const products = await generateData(Product, 10);
 
-    console.log('Generated Users:', users);
+    // console.log('Generated Users:', users);
+    console.dir(users, { depth: null });
     // console.log('Generated Products:', products);
 }
 
