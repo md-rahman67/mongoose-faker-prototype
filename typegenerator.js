@@ -3,6 +3,13 @@ const mongoose = require('mongoose');
 const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
 
+
+// const generators = require('./generators');
+const findGenerator = require('./helpers/findGenerator');
+
+// console.log(findGenerator('email', 'String'));
+// console.log(findGenerator('email', 'Number'));
+
 function generateNestedDocument(schema) {
     const nestedDocument = {};
 
@@ -30,6 +37,8 @@ function generateValue(field, schemaType) {
 
         case 'String': {
 
+
+
             const { minlength, maxlength, match } = schemaType.options;
 
             if (schemaType.enumValues?.length) {
@@ -47,6 +56,12 @@ function generateValue(field, schemaType) {
                 return faker.string.alpha({
                     length: { min, max }
                 });
+            }
+
+            const generator = findGenerator(field, schemaType.instance);
+
+            if (generator) {
+                return generator.generate();
             }
 
             return faker.lorem.word();
@@ -148,9 +163,9 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
-    console.log(User.schema.paths.address.instance);
+    // console.log(User.schema.paths.address.instance);
 
-    console.log(User.schema.paths.address.schema.paths);
+    // console.log(User.schema.paths.address.schema.paths);
     const users = await generateData(User, 10);
     // const products = await generateData(Product, 10);
 
