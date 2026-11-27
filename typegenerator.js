@@ -70,6 +70,12 @@ function generateValue(field, schemaType) {
         case 'Number': {
             const min = schemaType.options.min ?? 1;
             const max = schemaType.options.max ?? 1000;
+
+            const generator = findGenerator(field, schemaType.instance);
+
+            if (generator) {
+                return generator.generate(schemaType.options);
+            }
             return faker.number.int({ min: min, max: max });
         }
 

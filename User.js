@@ -28,7 +28,7 @@ const UserSchema = new Schema({
         type: Number,
         required: true,
         min: 18,
-        max: 80
+        max: 25
     },
     username: {
         type: String
