@@ -5,6 +5,10 @@ const { faker } = require('@faker-js/faker');
 
 function generateValue(field, schemaType) {
 
+    if (schemaType.options.default !== undefined) {
+        return undefined;
+    }
+
     switch (schemaType.instance) {
 
         case 'String': {
@@ -56,7 +60,7 @@ function generateValue(field, schemaType) {
     }
 }
 
-function generateData(model, count = 10) {
+async function generateData(model, count = 10) {
 
     const documents = [];
 
@@ -79,15 +83,23 @@ function generateData(model, count = 10) {
             }
         }
 
-        documents.push(document);
+        const instance = new model(document);
+
+        await instance.validate();
+
+        documents.push(instance.toObject());
     }
 
     return documents;
 }
 
-const users = generateData(User, 10);
-const products = generateData(Product, 10);
+async function main() {
+    const users = await generateData(User, 10);
+    const products = await generateData(Product, 10);
 
-console.log('Generated Users:', users);
-console.log('Generated Products:', products);
+    console.log('Generated Users:', users);
+    console.log('Generated Products:', products);
+}
+
+main().catch(err => console.error(err));
 
