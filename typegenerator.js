@@ -67,6 +67,7 @@ function generateValue(field, schemaType) {
 async function generateData(model, count = 10) {
 
     const documents = [];
+    const uniqueValues = new Map();
 
     for (let i = 0; i < count; i++) {
 
@@ -80,7 +81,30 @@ async function generateData(model, count = 10) {
 
             const schemaType = model.schema.paths[field];
 
-            const value = generateValue(field, schemaType);
+            let value = generateValue(field, schemaType);
+
+            if (schemaType.options.unique && value !== undefined) {
+
+                if (!uniqueValues.has(field)) {
+                    uniqueValues.set(field, new Set());
+                }
+
+                const seen = uniqueValues.get(field);
+
+                let attempts = 0;
+
+                while (seen.has(value)) {
+                    if (++attempts >= 100) {
+                        throw new Error(
+                            `Cannot generate unique value for ${field}`
+                        );
+                    }
+
+                    value = generateValue(field, schemaType);
+                }
+
+                seen.add(value);
+            }
 
             if (value !== undefined) {
                 document[field] = value;
@@ -98,11 +122,11 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
-    // const users = await generateData(User, 10);
-    const products = await generateData(Product, 10);
+    const users = await generateData(User, 10);
+    // const products = await generateData(Product, 10);
 
-    // console.log('Generated Users:', users);
-    console.log('Generated Products:', products);
+    console.log('Generated Users:', users);
+    // console.log('Generated Products:', products);
 }
 
 main().catch(err => console.error(err));
