@@ -59,6 +59,23 @@ function generateValue(field, schemaType) {
             );
         }
 
+        case 'Embedded': {
+            const nestedDocument = {};
+
+            for (const key in schemaType.schema.paths) {
+                if (key === '_id' || key === '__v') {
+                    continue;
+                }
+                const nestedType = schemaType.schema.paths[key];
+                const value = generateValue(key, nestedType);
+
+                if (value !== undefined) {
+                    nestedDocument[key] = value;
+                }
+            }
+            return nestedDocument;
+        }
+
         default:
             return undefined;
     }
@@ -122,6 +139,9 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
+    console.log(User.schema.paths.address.instance);
+
+    console.log(User.schema.paths.address.schema.paths);
     const users = await generateData(User, 10);
     // const products = await generateData(Product, 10);
 

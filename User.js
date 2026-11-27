@@ -1,6 +1,12 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
+const AddressSchema = new Schema({
+    city: String,
+    state: String,
+    pincode: Number
+});
+
 // user schema
 const UserSchema = new Schema({
     name: {
@@ -43,6 +49,10 @@ const UserSchema = new Schema({
 
     permissions: {
         type: [Boolean]
+    },
+
+    address: {
+        type: AddressSchema
     }
 });
 
