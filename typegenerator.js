@@ -1,84 +1,70 @@
 const User = require('./User.js');
 const { faker } = require('@faker-js/faker');
 
-const users = [];
-
-// const fieldToFaker = {
-//     name: faker.person.fullName,
-//     email: faker.internet.email,
-//     age: () => faker.number.int({ min: 18, max: 100 })
-// };
-
 function generateValue(field, schemaType) {
-    // const generate = fieldToFaker[field];
-    // if (generate) {
-    //     return generate();
-    // }
 
-    if (schemaType.instance === 'String') {
-        return faker.lorem.word();
-    }
+    switch (schemaType.instance) {
 
-    if (schemaType.instance === 'Number') {
-        return faker.number.int({ min: 1, max: 1000 });
-    }
+        case 'String':
+            return faker.lorem.word();
 
-    if (schemaType.instance === 'Boolean') {
-        return faker.datatype.boolean();
-    }
+        case 'Number':
+            return faker.number.int({ min: 1, max: 1000 });
 
-    if (schemaType.instance === 'Date') {
-        return faker.date.past();
-    }
+        case 'Boolean':
+            return faker.datatype.boolean();
 
-    if (schemaType.instance === 'Array') {
+        case 'Date':
+            return faker.date.past();
 
-        const elementType = schemaType.getEmbeddedSchemaType()?.instance;
+        case 'ObjectId':
+            return new mongoose.Types.ObjectId();
 
-        if (elementType === 'String') {
-            const arrStr = [];
-            for (let i = 0; i < 3; i++) {
-                arrStr.push(faker.lorem.word());
-            }
-            return arrStr;
+        case 'Array': {
+            const elementType = schemaType.getEmbeddedSchemaType();
+
+            if (!elementType) return undefined;
+
+            return Array.from({ length: 3 }, () =>
+                generateValue(field, elementType)
+            );
         }
 
-        if (elementType === 'Number') {
-            const arrNum = [];
-            for (let i = 0; i < 3; i++) {
-                arrNum.push(faker.number.int({ min: 1, max: 1000 }));
-            }
-            return arrNum;
-        }
+        default:
+            return undefined;
     }
-
-
-
-    return undefined;
 }
 
-for (let i = 0; i < 10; i++) {
-    const userdata = {};
-    for (const field in User.schema.paths) {
+function generateData(model, count = 10) {
 
-        if (field === '_id' || field === '__v') {
-            continue;
+    const documents = [];
+
+    for (let i = 0; i < count; i++) {
+
+        const document = {};
+
+        for (const field in model.schema.paths) {
+
+            if (field === '_id' || field === '__v') {
+                continue;
+            }
+
+            const schemaType = model.schema.paths[field];
+
+            const value = generateValue(field, schemaType);
+
+            if (value !== undefined) {
+                document[field] = value;
+            }
         }
 
-        const schemaType = User.schema.paths[field];
-        const value = generateValue(field, schemaType);
-
-        if (value !== undefined) {
-            userdata[field] = value;
-        }
-
+        documents.push(document);
     }
 
-    users.push(userdata);
+    return documents;
 }
 
+const users = generateData(User, 10);
 console.log(users);
-
-//* Type versions
 
 

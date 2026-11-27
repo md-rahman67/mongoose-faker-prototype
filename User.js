@@ -40,6 +40,10 @@ const UserSchema = new Schema({
 
     marks: {
         type: [Number]
+    },
+
+    permissions: {
+        type: [Boolean]
     }
 });
 
