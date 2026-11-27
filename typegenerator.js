@@ -1,4 +1,6 @@
 const User = require('./User.js');
+const mongoose = require('mongoose');
+const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
 
 function generateValue(field, schemaType) {
@@ -65,6 +67,8 @@ function generateData(model, count = 10) {
 }
 
 const users = generateData(User, 10);
-console.log(users);
+const products = generateData(Product, 10);
 
+console.log('Generated Users:', users);
+console.log('Generated Products:', products);
 
