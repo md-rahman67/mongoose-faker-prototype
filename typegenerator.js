@@ -33,15 +33,26 @@ function generateValue(field, schemaType) {
 
     if (schemaType.instance === 'Array') {
 
-        const arr = [];
-        if (schemaType.getEmbeddedSchemaType()?.instance === 'String') {
+        const elementType = schemaType.getEmbeddedSchemaType()?.instance;
+
+        if (elementType === 'String') {
+            const arrStr = [];
             for (let i = 0; i < 3; i++) {
-                arr.push(faker.lorem.word());
+                arrStr.push(faker.lorem.word());
             }
+            return arrStr;
         }
 
-        return arr;
+        if (elementType === 'Number') {
+            const arrNum = [];
+            for (let i = 0; i < 3; i++) {
+                arrNum.push(faker.number.int({ min: 1, max: 1000 }));
+            }
+            return arrNum;
+        }
     }
+
+
 
     return undefined;
 }

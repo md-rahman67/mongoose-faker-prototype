@@ -37,6 +37,10 @@ const UserSchema = new Schema({
     hobbies: {
         type: [String]
     },
+
+    marks: {
+        type: [Number]
+    }
 });
 
 const User = mongoose.model('User', UserSchema);
