@@ -9,12 +9,23 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    description: String,
-    category: String,
+    description: {
+        type: String,
+        minlength: 10,
+        maxlength: 200
+    },
+    category: {
+        type: String,
+        enum: ['Electronics', 'Clothing', 'Books', 'Home', 'Sports']
+    },
     inStock: Boolean,
     quantity: Number,
     tags: [String],
-    ratings: [Number],
+    ratings: [{
+        type: Number,
+        min: 1,
+        max: 5
+    }],
     availability: [Boolean],
     createdAt: Date,
     sellerId: mongoose.Schema.Types.ObjectId

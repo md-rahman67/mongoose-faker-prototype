@@ -7,11 +7,30 @@ function generateValue(field, schemaType) {
 
     switch (schemaType.instance) {
 
-        case 'String':
+        case 'String': {
+
+            const { minlength, maxlength } = schemaType.options;
+
+            if (schemaType.enumValues?.length) {
+                return faker.helpers.arrayElement(schemaType.enumValues);
+            }
+
+            if (minlength !== undefined || maxlength !== undefined) {
+                const min = minlength ?? 1;
+                const max = maxlength ?? Math.max(min, 20);
+
+                return faker.string.alpha({
+                    length: { min, max }
+                });
+            }
+
             return faker.lorem.word();
+        }
 
         case 'Number':
-            return faker.number.int({ min: 1, max: 1000 });
+            const min = schemaType.options.min ?? 1;
+            const max = schemaType.options.max ?? 1000;
+            return faker.number.int({ min: min, max: max });
 
         case 'Boolean':
             return faker.datatype.boolean();

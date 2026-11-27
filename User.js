@@ -4,32 +4,29 @@ const Schema = mongoose.Schema;
 // user schema
 const UserSchema = new Schema({
     name: {
-        type: String,
-        required: true
+        type: String
     },
     email: {
-        type: String,
-        required: true,
-        unique: true
+        type: String
     },
     age: {
         type: Number,
-        required: true
+        required: true,
+        min: 18,
+        max: 80
     },
     nickname: {
         type: String,
-        required: true
+        minlength: 3,
+        maxlength: 20
     },
     price: {
-        type: Number,
-        required: true
+        type: Number
     },
 
     isActive: {
-        type: Boolean,
-        default: true
+        type: Boolean
     },
-
     joinedDate: {
         type: Date
     },
