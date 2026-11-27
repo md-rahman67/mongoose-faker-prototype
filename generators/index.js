@@ -4,5 +4,6 @@ const username = require("./username.js");
 const firstName = require("./firstName.js");
 const lastName = require("./lastName.js");
 const age = require("./age.js");
+const phoneNumber = require("./phoneNumber.js");
 
-module.exports = [email, name, username, firstName, lastName, age];
+module.exports = [email, name, username, firstName, lastName, age, phoneNumber];

@@ -30,9 +30,9 @@ const UserSchema = new Schema({
         min: 18,
         max: 25
     },
-    username: {
-        type: String
-    },
+    phone: {
+        type: String,
+    }
 
 });
 
