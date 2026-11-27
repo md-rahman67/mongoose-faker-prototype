@@ -23,7 +23,20 @@ const UserSchema = new Schema({
     price: {
         type: Number,
         required: true
-    }
+    },
+
+    isActive: {
+        type: Boolean,
+        default: true
+    },
+
+    joinedDate: {
+        type: Date
+    },
+
+    hobbies: {
+        type: [String]
+    },
 });
 
 const User = mongoose.model('User', UserSchema);
