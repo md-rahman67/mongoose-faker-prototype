@@ -28,7 +28,12 @@ const productSchema = new mongoose.Schema({
     }],
     availability: [Boolean],
     createdAt: Date,
-    sellerId: mongoose.Schema.Types.ObjectId
+    sellerId: mongoose.Schema.Types.ObjectId,
+
+    productCode: {
+        type: String,
+        match: /^[A-Z]{3}[0-9]{4}$/
+    }
 });
 
 module.exports = mongoose.model('Product', productSchema);

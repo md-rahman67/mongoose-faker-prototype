@@ -13,10 +13,14 @@ function generateValue(field, schemaType) {
 
         case 'String': {
 
-            const { minlength, maxlength } = schemaType.options;
+            const { minlength, maxlength, match } = schemaType.options;
 
             if (schemaType.enumValues?.length) {
                 return faker.helpers.arrayElement(schemaType.enumValues);
+            }
+
+            if (match instanceof RegExp) {
+                return faker.helpers.fromRegExp(match);
             }
 
             if (minlength !== undefined || maxlength !== undefined) {
@@ -94,10 +98,10 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
-    const users = await generateData(User, 10);
+    // const users = await generateData(User, 10);
     const products = await generateData(Product, 10);
 
-    console.log('Generated Users:', users);
+    // console.log('Generated Users:', users);
     console.log('Generated Products:', products);
 }
 
