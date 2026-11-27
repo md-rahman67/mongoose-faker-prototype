@@ -67,10 +67,11 @@ function generateValue(field, schemaType) {
             return faker.lorem.word();
         }
 
-        case 'Number':
+        case 'Number': {
             const min = schemaType.options.min ?? 1;
             const max = schemaType.options.max ?? 1000;
             return faker.number.int({ min: min, max: max });
+        }
 
         case 'Boolean':
             return faker.datatype.boolean();
