@@ -9,6 +9,14 @@ const AddressSchema = new Schema({
 
 // user schema
 const UserSchema = new Schema({
+    firstName: {
+        type: String,
+        required: true
+    },
+    lastName: {
+        type: String,
+        required: true
+    },
     name: {
         type: String
     },
@@ -22,38 +30,10 @@ const UserSchema = new Schema({
         min: 18,
         max: 80
     },
-    nickname: {
-        type: String,
-        minlength: 3,
-        maxlength: 20
-    },
-    price: {
-        type: Number
+    username: {
+        type: String
     },
 
-    isActive: {
-        type: Boolean,
-        default: true
-    },
-    joinedDate: {
-        type: Date
-    },
-
-    hobbies: {
-        type: [String]
-    },
-
-    marks: {
-        type: [Number]
-    },
-
-    permissions: {
-        type: [Boolean]
-    },
-
-    address: {
-        type: [AddressSchema]
-    }
 });
 
 const User = mongoose.model('User', UserSchema);
