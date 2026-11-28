@@ -10,11 +10,11 @@ const Schema = mongoose.Schema;
 
 // user schema
 const UserSchema = new Schema({
-    dateOfBirth: Date,
-    createdAt: Date,
-    updatedAt: Date,
-    joiningDate: Date,
-    expiryDate: Date
+    score: {
+        type: Number,
+        min: 0.1,
+        max: 0.9
+    }
 });
 
 const User = mongoose.model('User', UserSchema);

@@ -7,6 +7,7 @@ const numValues = require('./helpers/numvalues');
 
 // const generators = require('./generators');
 const findGenerator = require('./helpers/findGenerator');
+const generateNumber = require('./helpers/generateNumber');
 
 // console.log(findGenerator('email', 'String'));
 // console.log(findGenerator('email', 'Number'));
@@ -81,7 +82,7 @@ function generateValue(field, schemaType) {
             if (generator) {
                 return generator.generate(schemaType.options);
             }
-            return faker.number.int({ min: min, max: max });
+            return generateNumber(min, max);
         }
 
         case 'Boolean': {
