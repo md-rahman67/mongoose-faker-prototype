@@ -7,14 +7,14 @@ const numValues = require('./helpers/numvalues');
 const findGenerator = require('./helpers/findGenerator');
 const generateNumber = require('./helpers/generateNumber');
 
-function generateNestedDocument(schema) {
+function generateNestedDocument(schema, arrayLengths) {
     const nestedDocument = {};
 
     for (const key in schema.paths) {
         if (key === '_id' || key === '__v') continue;
 
         const nestedType = schema.paths[key];
-        const value = generateValue(key, nestedType);
+        const value = generateValue(key, nestedType, arrayLengths);
 
         if (value !== undefined) {
             nestedDocument[key] = value;
@@ -99,7 +99,7 @@ function generateValue(field, schemaType, arrayLengths) {
         case 'Array': {
 
             if (schemaType.schema) {
-                return Array.from({ length: arrayLengths[field] ?? 3 }, () => generateNestedDocument(schemaType.schema));
+                return Array.from({ length: arrayLengths[field] ?? 3 }, () => generateNestedDocument(schemaType.schema, arrayLengths));
             }
 
             const elementType = schemaType.getEmbeddedSchemaType();
@@ -183,15 +183,18 @@ async function generateData(model, count = 10, arrayLengths = {}) {
 }
 
 async function main() {
-    const users = await generateData(User, 2, {
-        email: 10,
-        phone: 5,
-        city: 20
+    // const users = await generateData(User, 2, {
+    //     email: 10,
+    //     phone: 5,
+    //     city: 20
+    // });
+    const products = await generateData(Product, 2, {
+        products: 5,
+        "products.category": 10
     });
-    // const products = await generateData(Product, 5.2);
 
-    // console.dir(products, { depth: null });
-    console.dir(users, { depth: null });
+    console.dir(products, { depth: null });
+    // console.dir(users, { depth: null });
 }
 
 main().catch(err => console.error(err));
