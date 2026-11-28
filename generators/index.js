@@ -39,6 +39,8 @@ const password = require("./password.js");
 const orderNumber = require("./orderNumber.js");
 const discount = require("./discount.js");
 const salary = require("./salary.js");
+const dislikes = require("./dislikes.js");
+const likes = require("./likes.js");
 
 module.exports = [
     email,
@@ -81,5 +83,7 @@ module.exports = [
     password,
     orderNumber,
     discount,
-    salary
+    salary,
+    dislikes,
+    likes
 ];
