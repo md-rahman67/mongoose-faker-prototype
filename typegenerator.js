@@ -1,6 +1,4 @@
-const User = require('./User.js');
 const mongoose = require('mongoose');
-const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
 const numValues = require('./helpers/numvalues');
 
@@ -204,20 +202,6 @@ async function generateData(model, count = 10, arrayLengths = {}) {
     return documents;
 }
 
-async function main() {
-    // const users = await generateData(User, 2, {
-    //     email: 10,
-    //     phone: 5,
-    //     city: 20
-    // });
-    const products = await generateData(Product, 2, {
-        products: 5,
-        "products.category": 10
-    });
+module.exports = { generateData };
 
-    console.dir(products, { depth: null });
-    // console.dir(users, { depth: null });
-}
-
-main().catch(err => console.error(err));
 
