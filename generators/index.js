@@ -20,6 +20,11 @@ const sku = require("./sku.js");
 const price = require("./price.js");
 const quantity = require("./quantity.js");
 const rating = require("./rating.js");
+const dateOfBirth = require("./dateOfBirth.js");
+const createdAt = require("./createdAt.js");
+const updatedAt = require("./updatedAt.js");
+const joiningDate = require("./joiningDate.js");
+const expiryDate = require("./expiryDate.js");
 
 module.exports = [
     email,
@@ -43,5 +48,10 @@ module.exports = [
     sku,
     quantity,
     price,
-    rating
+    rating,
+    dateOfBirth,
+    createdAt,
+    updatedAt,
+    joiningDate,
+    expiryDate
 ];

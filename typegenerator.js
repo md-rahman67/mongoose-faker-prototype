@@ -84,11 +84,19 @@ function generateValue(field, schemaType) {
             return faker.number.int({ min: min, max: max });
         }
 
-        case 'Boolean':
-            return faker.datatype.boolean();
+        case 'Boolean': {
 
-        case 'Date':
+            return faker.datatype.boolean();
+        }
+
+        case 'Date': {
+            const generator = findGenerator(field, schemaType.instance);
+
+            if (generator) {
+                return generator.generate(schemaType.options);
+            }
             return faker.date.past();
+        }
 
         case 'ObjectId':
             return new mongoose.Types.ObjectId();

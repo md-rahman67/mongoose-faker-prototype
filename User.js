@@ -10,15 +10,11 @@ const Schema = mongoose.Schema;
 
 // user schema
 const UserSchema = new Schema({
-    age: {
-        type: Number,
-        enum: [1, 3, 5]
-    },
-    address: {
-        city: String,
-        state: String,
-        pincode: Number
-    }
+    dateOfBirth: Date,
+    createdAt: Date,
+    updatedAt: Date,
+    joiningDate: Date,
+    expiryDate: Date
 });
 
 const User = mongoose.model('User', UserSchema);
