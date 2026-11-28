@@ -4,13 +4,8 @@ const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
 const numValues = require('./helpers/numvalues');
 
-
-// const generators = require('./generators');
 const findGenerator = require('./helpers/findGenerator');
 const generateNumber = require('./helpers/generateNumber');
-
-// console.log(findGenerator('email', 'String'));
-// console.log(findGenerator('email', 'Number'));
 
 function generateNestedDocument(schema) {
     const nestedDocument = {};
@@ -38,9 +33,6 @@ function generateValue(field, schemaType) {
     switch (schemaType.instance) {
 
         case 'String': {
-
-
-
             const { minlength, maxlength, match } = schemaType.options;
 
             if (schemaType.enumValues?.length) {
@@ -48,16 +40,18 @@ function generateValue(field, schemaType) {
             }
 
             if (match instanceof RegExp) {
-                return faker.helpers.fromRegExp(match);
-            }
+                const min = minlength ?? 0;
+                const max = maxlength ?? Infinity;
 
-            if (minlength !== undefined || maxlength !== undefined) {
-                const min = minlength ?? 1;
-                const max = maxlength ?? Math.max(min, 20);
+                for (let i = 0; i < 100; i++) {
+                    const value = faker.helpers.fromRegExp(match);
 
-                return faker.string.alpha({
-                    length: { min, max }
-                });
+                    if (value.length >= min && value.length <= max) {
+                        return value;
+                    }
+                }
+
+                throw new Error(`Cannot generate valid string for ${field}`);
             }
 
             const generator = findGenerator(field, schemaType.instance);

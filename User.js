@@ -10,10 +10,10 @@ const Schema = mongoose.Schema;
 
 // user schema
 const UserSchema = new Schema({
-    score: {
-        type: Number,
-        min: 0.1,
-        max: 0.9
+    age: {
+        type: String,
+        match: /^[A-Z]{2,10}$/,
+        minlength: 8
     }
 });
 
