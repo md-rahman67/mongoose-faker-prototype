@@ -30,6 +30,12 @@ const UserSchema = new Schema({
     },
     state: {
         type: String,
+    },
+    country: {
+        type: String,
+    },
+    zipCode: {
+        type: String,
     }
 
 });

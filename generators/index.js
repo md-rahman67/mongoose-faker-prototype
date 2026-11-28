@@ -7,5 +7,7 @@ const age = require("./age.js");
 const phoneNumber = require("./phoneNumber.js");
 const city = require("./city.js");
 const state = require("./state.js");
+const country = require("./country.js");
+const zipCode = require("./zipCode.js");
 
-module.exports = [email, name, username, firstName, lastName, age, phoneNumber, city, state];
+module.exports = [email, name, username, firstName, lastName, age, phoneNumber, city, state, country, zipCode];
