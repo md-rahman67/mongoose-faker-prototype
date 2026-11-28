@@ -12,6 +12,11 @@ const zipCode = require("./zipCode.js");
 const street = require("./street.js");
 const address = require("./address.js");
 const countryCode = require("./countryCode.js");
+const productName = require("./productName.js");
+const description = require("./description.js");
+const category = require("./category.js");
+const brand = require("./brand.js");
+const sku = require("./sku.js");
 
 module.exports = [
     email,
@@ -27,5 +32,10 @@ module.exports = [
     zipCode,
     street,
     address,
-    countryCode
+    countryCode,
+    productName,
+    description,
+    category,
+    brand,
+    sku
 ];

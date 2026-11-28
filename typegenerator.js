@@ -69,6 +69,11 @@ function generateValue(field, schemaType) {
         }
 
         case 'Number': {
+
+            if (schemaType.enumValues?.length) {
+                return faker.helpers.arrayElement(schemaType.enumValues);
+            }
+
             const { min, max } = numValues(schemaType.options, 1, 1000);
 
             const generator = findGenerator(field, schemaType.instance);

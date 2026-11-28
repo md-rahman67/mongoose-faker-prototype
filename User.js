@@ -12,7 +12,7 @@ const AddressSchema = new Schema({
 const UserSchema = new Schema({
     age: {
         type: Number,
-        max: -1
+        enum: [1, 3, 5]
     }
 });
 
