@@ -42,6 +42,7 @@ const salary = require("./salary.js");
 const dislikes = require("./dislikes.js");
 const likes = require("./likes.js");
 const follwers = require("./followers.js");
+const views = require("./views.js");
 
 module.exports = [
     email,
@@ -87,5 +88,6 @@ module.exports = [
     salary,
     dislikes,
     likes,
-    follwers
+    follwers,
+    views
 ];
