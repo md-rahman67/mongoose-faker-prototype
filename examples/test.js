@@ -1,5 +1,5 @@
 const User = require('./User.js');
-const { generateData } = require('./');
+const { generateData } = require('../');
 
 async function main() {
     const users = await generateData(User, 5)

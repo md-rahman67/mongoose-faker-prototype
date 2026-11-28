@@ -1,9 +1,9 @@
 const mongoose = require('mongoose');
 const { faker } = require('@faker-js/faker');
-const numValues = require('./helpers/numvalues');
+const numValues = require('../helpers/numvalues');
 
-const findGenerator = require('./helpers/findGenerator');
-const generateNumber = require('./helpers/generateNumber');
+const findGenerator = require('../helpers/findGenerator');
+const generateNumber = require('../helpers/generateNumber');
 
 function generateNestedDocument(schema, arrayLengths, parentField) {
     const nestedDocument = {};
