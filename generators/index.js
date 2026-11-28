@@ -29,6 +29,8 @@ const jobTitle = require("./jobTitle.js");
 const department = require("./department.js");
 const companyName = require("./companyName.js");
 const title = require("./title.js");
+const content = require("./content.js");
+const slug = require("./slug.js");
 
 module.exports = [
     email,
@@ -61,5 +63,7 @@ module.exports = [
     jobTitle,
     department,
     companyName,
-    title
+    title,
+    content,
+    slug
 ];
