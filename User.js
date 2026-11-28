@@ -10,12 +10,11 @@ const Schema = mongoose.Schema;
 
 // user schema
 const UserSchema = new Schema({
-    username: {
-        type: String,
-        enum: ['JOHN', 'john'],
-        unique: true,
-        lowercase: true
-    }
+    name: String,
+    email: [String],
+    phone: [String],
+    city: [String],
+    age: [Number]
 });
 
 const User = mongoose.model('User', UserSchema);

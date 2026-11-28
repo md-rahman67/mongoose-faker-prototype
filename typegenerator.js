@@ -24,7 +24,7 @@ function generateNestedDocument(schema) {
     return nestedDocument;
 }
 
-function generateValue(field, schemaType) {
+function generateValue(field, schemaType, arrayLengths) {
 
     if (schemaType.options.default !== undefined) {
         return undefined;
@@ -99,15 +99,15 @@ function generateValue(field, schemaType) {
         case 'Array': {
 
             if (schemaType.schema) {
-                return Array.from({ length: 3 }, () => generateNestedDocument(schemaType.schema));
+                return Array.from({ length: arrayLengths[field] ?? 3 }, () => generateNestedDocument(schemaType.schema));
             }
 
             const elementType = schemaType.getEmbeddedSchemaType();
 
             if (!elementType) return undefined;
 
-            return Array.from({ length: 3 }, () =>
-                generateValue(field, elementType)
+            return Array.from({ length: arrayLengths[field] ?? 3 }, () =>
+                generateValue(field, elementType, arrayLengths)
             );
         }
 
@@ -120,7 +120,7 @@ function generateValue(field, schemaType) {
     }
 }
 
-async function generateData(model, count = 10) {
+async function generateData(model, count = 10, arrayLengths = {}) {
 
     if (!Number.isInteger(count) || count < 0) {
         throw new Error('Count must be a non-negative integer');
@@ -142,7 +142,7 @@ async function generateData(model, count = 10) {
 
             const schemaType = model.schema.paths[field];
 
-            let value = generateValue(field, schemaType);
+            let value = generateValue(field, schemaType, arrayLengths);
 
             if (schemaType.options.unique && value !== undefined) {
 
@@ -183,8 +183,12 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
-    const users = await generateData(User, 2);
-    const products = await generateData(Product, 5.2);
+    const users = await generateData(User, 2, {
+        email: 10,
+        phone: 5,
+        city: 20
+    });
+    // const products = await generateData(Product, 5.2);
 
     // console.dir(products, { depth: null });
     console.dir(users, { depth: null });
