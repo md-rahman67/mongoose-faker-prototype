@@ -27,6 +27,8 @@ const joiningDate = require("./joiningDate.js");
 const expiryDate = require("./expiryDate.js");
 const jobTitle = require("./jobTitle.js");
 const department = require("./department.js");
+const companyName = require("./companyName.js");
+const title = require("./title.js");
 
 module.exports = [
     email,
@@ -57,5 +59,7 @@ module.exports = [
     joiningDate,
     expiryDate,
     jobTitle,
-    department
+    department,
+    companyName,
+    title
 ];
