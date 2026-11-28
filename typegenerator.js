@@ -2,6 +2,7 @@ const User = require('./User.js');
 const mongoose = require('mongoose');
 const Product = require('./Product.js');
 const { faker } = require('@faker-js/faker');
+const numValues = require('./helpers/numvalues');
 
 
 // const generators = require('./generators');
@@ -68,8 +69,7 @@ function generateValue(field, schemaType) {
         }
 
         case 'Number': {
-            const min = schemaType.options.min ?? 1;
-            const max = schemaType.options.max ?? 1000;
+            const { min, max } = numValues(schemaType.options, 1, 1000);
 
             const generator = findGenerator(field, schemaType.instance);
 
