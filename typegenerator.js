@@ -7,14 +7,15 @@ const numValues = require('./helpers/numvalues');
 const findGenerator = require('./helpers/findGenerator');
 const generateNumber = require('./helpers/generateNumber');
 
-function generateNestedDocument(schema, arrayLengths) {
+function generateNestedDocument(schema, arrayLengths, parentField) {
     const nestedDocument = {};
 
     for (const key in schema.paths) {
         if (key === '_id' || key === '__v') continue;
 
+        const fullPath = `${parentField}.${key}`;
         const nestedType = schema.paths[key];
-        const value = generateValue(key, nestedType, arrayLengths);
+        const value = generateValue(fullPath, nestedType, arrayLengths);
 
         if (value !== undefined) {
             nestedDocument[key] = value;
@@ -52,6 +53,15 @@ function generateValue(field, schemaType, arrayLengths) {
                 }
 
                 throw new Error(`Cannot generate valid string for ${field}`);
+            }
+
+            if (minlength !== undefined || maxlength !== undefined) {
+                const min = minlength ?? 1;
+                const max = maxlength ?? Math.max(min, 20);
+
+                return faker.string.alpha({
+                    length: { min, max }
+                });
             }
 
             const generator = findGenerator(field, schemaType.instance);
@@ -99,7 +109,7 @@ function generateValue(field, schemaType, arrayLengths) {
         case 'Array': {
 
             if (schemaType.schema) {
-                return Array.from({ length: arrayLengths[field] ?? 3 }, () => generateNestedDocument(schemaType.schema, arrayLengths));
+                return Array.from({ length: arrayLengths[field] ?? 3 }, () => generateNestedDocument(schemaType.schema, arrayLengths, field));
             }
 
             const elementType = schemaType.getEmbeddedSchemaType();
@@ -112,7 +122,7 @@ function generateValue(field, schemaType, arrayLengths) {
         }
 
         case 'Embedded': {
-            return generateNestedDocument(schemaType.schema);
+            return generateNestedDocument(schemaType.schema, arrayLengths, field);
         }
 
         default:
@@ -161,7 +171,7 @@ async function generateData(model, count = 10, arrayLengths = {}) {
                         );
                     }
 
-                    value = generateValue(field, schemaType);
+                    value = generateValue(field, schemaType, arrayLengths);
                 }
 
                 seen.add(value);
