@@ -9,14 +9,6 @@ const AddressSchema = new Schema({
 
 // user schema
 const UserSchema = new Schema({
-    firstName: {
-        type: String,
-        required: true
-    },
-    lastName: {
-        type: String,
-        required: true
-    },
     name: {
         type: String
     },
@@ -31,6 +23,12 @@ const UserSchema = new Schema({
         max: 25
     },
     phone: {
+        type: String,
+    },
+    city: {
+        type: String,
+    },
+    state: {
         type: String,
     }
 
