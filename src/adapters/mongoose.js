@@ -93,6 +93,15 @@ function generateValue(field, schemaType, arrayLengths) {
         }
 
         case 'Date': {
+            const { min, max } = schemaType.options;
+
+            if (min !== undefined || max !== undefined) {
+                const from = min ?? new Date(0);
+                const to = max ?? new Date();
+
+                return faker.date.between({ from, to });
+            }
+
             const generator = findGenerator(field, schemaType.instance);
 
             if (generator) {
