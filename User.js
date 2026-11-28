@@ -10,10 +10,11 @@ const Schema = mongoose.Schema;
 
 // user schema
 const UserSchema = new Schema({
-    age: {
+    username: {
         type: String,
-        match: /^[A-Z]{2,10}$/,
-        minlength: 8
+        enum: ['JOHN', 'john'],
+        unique: true,
+        lowercase: true
     }
 });
 

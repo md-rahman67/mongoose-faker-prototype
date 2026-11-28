@@ -122,6 +122,11 @@ function generateValue(field, schemaType) {
 
 async function generateData(model, count = 10) {
 
+    if (!Number.isInteger(count) || count < 0) {
+        throw new Error('Count must be a non-negative integer');
+    }
+
+
     const documents = [];
     const uniqueValues = new Map();
 
@@ -178,8 +183,8 @@ async function generateData(model, count = 10) {
 }
 
 async function main() {
-    const users = await generateData(User, 5);
-    const products = await generateData(Product, 5);
+    const users = await generateData(User, 2);
+    const products = await generateData(Product, 5.2);
 
     // console.dir(products, { depth: null });
     console.dir(users, { depth: null });
