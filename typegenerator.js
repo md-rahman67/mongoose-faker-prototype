@@ -136,6 +136,18 @@ async function generateData(model, count = 10, arrayLengths = {}) {
         throw new Error('Count must be a non-negative integer');
     }
 
+    if (typeof arrayLengths !== 'object' || arrayLengths === null || Array.isArray(arrayLengths)) {
+        throw new Error('arrayLengths must be an object');
+    }
+
+    for (const field in arrayLengths) {
+        const length = arrayLengths[field];
+
+        if (!Number.isInteger(length) || length < 0) {
+            throw new Error(`Invalid array length for ${field}`);
+        }
+    }
+
 
     const documents = [];
     const uniqueValues = new Map();
@@ -199,7 +211,7 @@ async function main() {
     //     city: 20
     // });
     const products = await generateData(Product, 2, {
-        products: 5,
+        products: 0,
         "products.category": 10
     });
 
