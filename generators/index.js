@@ -35,6 +35,8 @@ const summary = require("./summary.js");
 const bio = require("./bio.js");
 const avatar = require("./avatar.js");
 const website = require("./website.js");
+const password = require("./password.js");
+const orderNumber = require("./orderNumber.js");
 
 module.exports = [
     email,
@@ -73,5 +75,7 @@ module.exports = [
     summary,
     bio,
     avatar,
-    website
+    website,
+    password,
+    orderNumber
 ];
