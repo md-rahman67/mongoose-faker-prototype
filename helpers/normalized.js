@@ -1,5 +1,6 @@
 function normalizeField(field) {
-    return field.toLowerCase().replace(/[_\-\s]/g, '');
+    const fieldName = field.split('.').pop();
+    return fieldName.toLowerCase().replace(/[_\-\s]/g, '');
 }
 
 module.exports = normalizeField;
