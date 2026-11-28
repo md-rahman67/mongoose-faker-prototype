@@ -178,11 +178,11 @@ async function main() {
     // console.log(User.schema.paths.address.instance);
 
     // console.log(User.schema.paths.address.schema.paths);
-    const users = await generateData(User, 10);
-    // const products = await generateData(Product, 10);
+    // const users = await generateData(User, 10);
+    const products = await generateData(Product, 5);
 
     // console.log('Generated Users:', users);
-    console.dir(users, { depth: null });
+    console.dir(products, { depth: null });
     // console.log('Generated Products:', products);
 }
 

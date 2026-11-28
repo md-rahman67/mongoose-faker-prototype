@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
-    name: {
+    productName: {
         type: String,
         required: true
     },
@@ -9,30 +9,14 @@ const productSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    description: {
-        type: String,
-        minlength: 10,
-        maxlength: 200
+    quantity: {
+        type: Number,
+        required: true
     },
-    category: {
-        type: String,
-        enum: ['Electronics', 'Clothing', 'Books', 'Home', 'Sports']
-    },
-    inStock: Boolean,
-    quantity: Number,
-    tags: [String],
-    ratings: [{
+    rating: {
         type: Number,
         min: 1,
-        max: 5
-    }],
-    availability: [Boolean],
-    createdAt: Date,
-    sellerId: mongoose.Schema.Types.ObjectId,
-
-    productCode: {
-        type: String,
-        match: /^[A-Z]{3}[0-9]{4}$/
+        max: 10
     }
 });
 

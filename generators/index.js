@@ -17,6 +17,9 @@ const description = require("./description.js");
 const category = require("./category.js");
 const brand = require("./brand.js");
 const sku = require("./sku.js");
+const price = require("./price.js");
+const quantity = require("./quantity.js");
+const rating = require("./rating.js");
 
 module.exports = [
     email,
@@ -37,5 +40,8 @@ module.exports = [
     description,
     category,
     brand,
-    sku
+    sku,
+    quantity,
+    price,
+    rating
 ];
