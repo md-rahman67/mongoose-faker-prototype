@@ -211,7 +211,7 @@ async function main() {
     //     city: 20
     // });
     const products = await generateData(Product, 2, {
-        products: 0,
+        products: 5,
         "products.category": 10
     });
 
