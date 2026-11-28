@@ -33,6 +33,8 @@ const content = require("./content.js");
 const slug = require("./slug.js");
 const summary = require("./summary.js");
 const bio = require("./bio.js");
+const avatar = require("./avatar.js");
+const website = require("./website.js");
 
 module.exports = [
     email,
@@ -69,5 +71,7 @@ module.exports = [
     content,
     slug,
     summary,
-    bio
+    bio,
+    avatar,
+    website
 ];
