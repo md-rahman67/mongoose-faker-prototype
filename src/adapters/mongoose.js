@@ -32,15 +32,15 @@ function generateValue(field, schemaType, arrayLengths) {
     switch (schemaType.instance) {
 
         case 'String': {
-            const { minlength, maxlength, match } = schemaType.options;
+            const { minlength, minLength, maxlength, maxLength, match } = schemaType.options;
 
             if (schemaType.enumValues?.length) {
                 return faker.helpers.arrayElement(schemaType.enumValues);
             }
 
             if (match instanceof RegExp) {
-                const min = minlength ?? 0;
-                const max = maxlength ?? Infinity;
+                const min = minlength ?? minLength ?? 0;
+                const max = maxlength ?? maxLength ?? Infinity;
 
                 for (let i = 0; i < 100; i++) {
                     const value = faker.helpers.fromRegExp(match);
@@ -53,9 +53,9 @@ function generateValue(field, schemaType, arrayLengths) {
                 throw new Error(`Cannot generate valid string for ${field}`);
             }
 
-            if (minlength !== undefined || maxlength !== undefined) {
-                const min = minlength ?? 1;
-                const max = maxlength ?? Math.max(min, 20);
+            if (minlength !== undefined || minLength !== undefined || maxlength !== undefined || maxLength !== undefined) {
+                const min = minlength ?? minLength ?? 1;
+                const max = maxlength ?? maxLength ?? Math.max(min, 20);
 
                 return faker.string.alpha({
                     length: { min, max }
