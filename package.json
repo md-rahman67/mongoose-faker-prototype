@@ -1,15 +1,41 @@
 {
-  "name": "prototypeone",
+  "name": "seed-fake-data",
   "version": "1.0.0",
-  "description": "",
+  "description": "Generate realistic fake data automatically from Mongoose schemas with zero manual field mapping.",
   "main": "index.js",
   "scripts": {
     "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "mongoose",
+    "mongodb",
+    "faker",
+    "fake-data",
+    "mock-data",
+    "seed-data",
+    "data-generator",
+    "schema",
+    "database-seeding",
+    "testing"
+  ],
+  "author": "md-rahman67",
+  "license": "MIT",
   "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/md-rahman67/seed-fake-data.git"
+  },
+  "homepage": "https://github.com/md-rahman67/seed-fake-data#readme",
+  "bugs": {
+    "url": "https://github.com/md-rahman67/seed-fake-data/issues"
+  },
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "engines": {
+  "node": "^22.13.0 || ^23.5.0 || >=24.0.0"
+},
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
     "mongoose": "^9.13.1"
