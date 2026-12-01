@@ -1,3 +1,3 @@
-const { generateData } = require('./src/adapters/mongoose.js');
+const { generateData, saveGenerateData } = require('./src/adapters/mongoose.js');
 
-module.exports = { generateData };
+module.exports = { generateData, saveGenerateData };

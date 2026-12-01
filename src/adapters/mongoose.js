@@ -211,6 +211,16 @@ async function generateData(model, count = 10, arrayLengths = {}) {
     return documents;
 }
 
-module.exports = { generateData };
+async function saveGenerateData(model, count = 10, arrayLengths = {}) {
+    const documents = await generateData(model, count, arrayLengths);
+
+    if (documents.length === 0) {
+        return [];
+    }
+
+    return model.insertMany(documents);
+}
+
+module.exports = { generateData, saveGenerateData };
 
 
