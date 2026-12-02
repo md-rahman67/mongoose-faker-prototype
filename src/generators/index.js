@@ -43,6 +43,10 @@ const dislikes = require("./dislikes.js");
 const likes = require("./likes.js");
 const follwers = require("./followers.js");
 const views = require("./views.js");
+const imageUrl = require("./imageUrl.js");
+const currencyCode = require("./currencyCode.js");
+const fileName = require("./fileName.js");
+const ipAddress = require("./ipAddress.js");
 
 module.exports = [
     email,
@@ -89,5 +93,9 @@ module.exports = [
     dislikes,
     likes,
     follwers,
-    views
+    views,
+    imageUrl,
+    currencyCode,
+    fileName,
+    ipAddress
 ];
