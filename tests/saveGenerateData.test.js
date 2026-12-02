@@ -65,3 +65,20 @@ test('saveGenerateData should save 0 data to the database', async () => {
     assert.deepEqual(users, []);
     assert.equal(afterCount, beforeCount);
 });
+
+test('saveGenerateData should reject invalid input without saving data', async () => {
+    const { saveGenerateData } = require('../index.js');
+    const beforeCount = await User.countDocuments();
+
+    await assert.rejects(
+        saveGenerateData(User, -1),
+        /Count must be a non-negative integer/
+    );
+    await assert.rejects(
+        saveGenerateData(User, 1, { tags: -1 }),
+        /Invalid array length for tags/
+    );
+
+    const afterCount = await User.countDocuments();
+    assert.equal(afterCount, beforeCount);
+});

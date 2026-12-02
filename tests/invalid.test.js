@@ -12,6 +12,20 @@ const invalidSchema = new mongoose.Schema({
 
 const User = mongoose.model("InvalidTestUser", invalidSchema);
 
+test('reject a string document count', async () => {
+    await assert.rejects(
+        generateData(User, '10'),
+        /Count must be a non-negative integer/
+    );
+});
+
+test('reject an array as arrayLengths', async () => {
+    await assert.rejects(
+        generateData(User, 1, []),
+        /arrayLengths must be an object/
+    );
+});
+
 test("reject a negative document count", async () => {
     await assert.rejects(
         generateData(User, -1),

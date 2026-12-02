@@ -18,6 +18,17 @@ const arraySchema = new mongoose.Schema({
 
 const User = mongoose.model("ArrayTestUser", arraySchema);
 
+test('generate arrays with 3 items by default', async () => {
+    const users = await generateData(User, 10);
+    assert.strictEqual(users.length, 10);
+
+    users.forEach(user => {
+        assert.strictEqual(user.emails.length, 3);
+        assert.strictEqual(user.bio.length, 3);
+        assert.strictEqual(user.views.length, 3);
+    });
+});
+
 test("generate 100 users and check array types validation", async () => {
     const users = await generateData(User, 10, {
         emails: 5,
