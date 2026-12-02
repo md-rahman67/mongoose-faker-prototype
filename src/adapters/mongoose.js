@@ -4,7 +4,7 @@ const numValues = require('../helpers/numvalues');
 
 const findGenerator = require('../helpers/findGenerator');
 const generateNumber = require('../helpers/generateNumber');
-const getConstraints = require('../helpers/getContstraints');
+const getConstraints = require('../helpers/getConstraints');
 
 function generateNestedDocument(schema, arrayLengths, parentField) {
     const nestedDocument = {};
@@ -39,14 +39,16 @@ function generateValue(field, schemaType, arrayLengths) {
                 return faker.helpers.arrayElement(schemaType.enumValues);
             }
 
-            if (match instanceof RegExp) {
+            const regex = getConstraints(match);
+
+            if (regex instanceof RegExp) {
                 const minimum = getConstraints(minlength ?? minLength) ?? 0;
                 const maximum = getConstraints(maxlength ?? maxLength) ?? Infinity;
                 const min = minimum ?? 0;
                 const max = maximum ?? Infinity;
 
                 for (let i = 0; i < 100; i++) {
-                    const value = faker.helpers.fromRegExp(match);
+                    const value = faker.helpers.fromRegExp(regex);
 
                     if (value.length >= min && value.length <= max) {
                         return value;
@@ -57,7 +59,7 @@ function generateValue(field, schemaType, arrayLengths) {
             }
 
             if (minlength !== undefined || minLength !== undefined || maxlength !== undefined || maxLength !== undefined) {
-                const min = getConstraints(minlength ?? minLength) ?? 0;
+                const min = getConstraints(minlength ?? minLength) ?? (schemaType.options.required ? 1 : 0);
                 const max = getConstraints(maxlength ?? maxLength) ?? Math.max(min, 20);
 
                 return faker.string.alpha({

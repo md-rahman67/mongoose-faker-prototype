@@ -1,5 +1,4 @@
-const { get } = require('mongoose');
-const getConstraints = require('./getContstraints');
+const getConstraints = require('./getConstraints');
 
 function numValues(options = {}, defaultMin, defaultMax) {
     const minOption = getConstraints(options.min);
